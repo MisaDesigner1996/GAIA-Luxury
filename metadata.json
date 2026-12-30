@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix Remix Remix GAIA Luxury",
+  "description": "Contemporary luxury handbags, shoes, travel luggage, notebooks, perfumes, scarves, and crystal headbands from the Kingdom of Bahrain.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
