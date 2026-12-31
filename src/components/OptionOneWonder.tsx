@@ -1319,40 +1319,47 @@ export function OptionOneWonder({
           </div>
         </section>
 
-        {/* 11. Editorial Story Manifesto + Staggered Floating Photo Gallery */}
-        <section className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 md:py-24 lg:px-14">
-          <Reveal className="max-w-[920px]">
-            <p className="text-[11px] font-medium text-[#5e574b]">Our Story</p>
-            <h2 className="font-wt-display mt-3 text-[26px] font-normal uppercase leading-[1.2] tracking-[0.03em] text-[#1e1b16] sm:text-[36px] lg:text-[46px]">
-              An understated collection of contemporary pieces where exceptional materials meet
-              timeless design.
-            </h2>
-            <button
-              type="button"
-              onClick={() => onOpenInfo('about')}
-              className="gaia-btn mt-6 h-[38px] bg-[#1e1b16] px-7 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white hover:bg-[#383126]"
-            >
-              Discover
-            </button>
-          </Reveal>
+        {/* 11. Editorial Story Manifesto (Sticky) + 3 Scrolling Images Gliding Over Text */}
+        <section className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-14">
+          {/* Pinned Background Text Layer */}
+          <div className="sticky top-[60px] z-0 flex min-h-[calc(100svh-60px)] flex-col justify-center py-14 sm:top-[68px] sm:min-h-[calc(100svh-68px)] sm:py-20">
+            <Reveal className="max-w-[920px]">
+              <p className="text-[11px] font-medium text-[#5e574b]">Our Story</p>
+              <h2 className="font-wt-display mt-3 text-[26px] font-normal uppercase leading-[1.2] tracking-[0.03em] text-[#1e1b16] sm:text-[36px] lg:text-[46px]">
+                An understated collection of contemporary pieces where exceptional materials meet
+                timeless design.
+              </h2>
+              <button
+                type="button"
+                onClick={() => onOpenInfo('about')}
+                className="gaia-btn mt-6 h-[38px] bg-[#1e1b16] px-7 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white hover:bg-[#383126]"
+              >
+                Discover
+              </button>
+            </Reveal>
 
-          <div className="mt-12 flex justify-center sm:mt-14">
-            <button
-              type="button"
-              onClick={() => galleryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-              aria-label="Scroll to gallery"
-              className="flex h-10 w-10 items-center justify-center text-[#5e574b] transition-colors hover:text-[#1e1b16]"
-            >
-              <ChevronDown className="h-5 w-5" strokeWidth={1.3} />
-            </button>
+            <div className="mt-12 flex justify-center sm:mt-16">
+              <button
+                type="button"
+                onClick={() => galleryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                aria-label="Scroll to gallery"
+                className="flex h-10 w-10 items-center justify-center text-[#5e574b] transition-colors hover:text-[#1e1b16]"
+              >
+                <ChevronDown className="h-5 w-5" strokeWidth={1.3} />
+              </button>
+            </div>
           </div>
 
-          <div ref={galleryRef} className="mt-10 flex flex-col gap-12 sm:mt-14 sm:gap-20">
-            <Reveal className="w-[74%] self-start sm:w-[320px] lg:w-[360px]">
+          {/* Foreground Staggered Gallery Images (Scroll Upward Over Pinned Text) */}
+          <div
+            ref={galleryRef}
+            className="pointer-events-none relative z-10 -mt-[14vh] flex flex-col gap-[24vh] pb-[28vh] sm:-mt-[18vh] sm:gap-[30vh] sm:pb-[34vh]"
+          >
+            <div className="pointer-events-auto w-[68%] self-start sm:w-[310px] lg:w-[350px]">
               <button
                 type="button"
                 onClick={() => onSelectProduct(byId.get('luggage-gold') ?? hdProducts[0])}
-                className="group block w-full overflow-hidden bg-[#f4f2ee]"
+                className="group block w-full overflow-hidden bg-[#f4f2ee] shadow-[0_14px_40px_rgba(30,27,22,0.08)]"
               >
                 <img
                   src="/assets/gaia/hd/luggage-gold.jpg"
@@ -1361,13 +1368,13 @@ export function OptionOneWonder({
                   className="aspect-[3/3.6] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
                 />
               </button>
-            </Reveal>
+            </div>
 
-            <Reveal className="w-[74%] self-end sm:w-[320px] lg:w-[360px]">
+            <div className="pointer-events-auto w-[68%] self-end sm:w-[310px] lg:w-[350px]">
               <button
                 type="button"
                 onClick={() => onSelectProduct(byId.get('luggage-pink') ?? hdProducts[0])}
-                className="group block w-full overflow-hidden bg-[#f4f2ee]"
+                className="group block w-full overflow-hidden bg-[#f4f2ee] shadow-[0_14px_40px_rgba(30,27,22,0.08)]"
               >
                 <img
                   src="/assets/gaia/hd/luggage-pink.jpg"
@@ -1376,22 +1383,22 @@ export function OptionOneWonder({
                   className="aspect-[3/3.6] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
                 />
               </button>
-            </Reveal>
+            </div>
 
-            <Reveal className="w-[74%] self-start sm:w-[320px] lg:w-[360px]">
+            <div className="pointer-events-auto w-[68%] self-start sm:w-[310px] lg:w-[350px]">
               <button
                 type="button"
-                onClick={() => onSelectProduct(byId.get('notebook-croco-green') ?? hdProducts[0])}
-                className="group block w-full overflow-hidden bg-[#f4f2ee]"
+                onClick={() => onSelectProduct(byId.get('luggage-silver') ?? hdProducts[0])}
+                className="group block w-full overflow-hidden bg-[#f4f2ee] shadow-[0_14px_40px_rgba(30,27,22,0.08)]"
               >
                 <img
-                  src="/assets/gaia/hd/notebook-green.jpg"
-                  alt="Notebook Croco Green"
+                  src="/assets/aistudio/luggage-silver_3788d457.jpg"
+                  alt="Metallic Silver Suitcase"
                   referrerPolicy="no-referrer"
                   className="aspect-[3/3.6] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
                 />
               </button>
-            </Reveal>
+            </div>
           </div>
         </section>
 
