@@ -5,6 +5,11 @@
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-ck: "Jost", "Futura", "Century Gothic", sans-serif;
   --font-jm: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-pf-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-pf-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-pf-price: "Barlow Condensed", "DM Sans", sans-serif;
+  --font-wt-display: "Tenor Sans", "DM Sans", sans-serif;
+  --font-wt-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 
   /* Brand palette derived directly from the original GAIA Luxury gold logo (#CB9F56) */
   --color-gaia-gold: #cb9f56;
@@ -52,6 +57,32 @@
   #top-opt2 button,
   #top-opt2 input {
     font-family: var(--font-ck);
+  }
+
+  /* Strict Option 1 typography: Wonder Theme airy Tenor Sans display paired with sculptural serif wordmark */
+  #top-opt1 {
+    font-family: var(--font-sans);
+  }
+
+  #top-opt1 .font-wt-display {
+    font-family: var(--font-wt-display);
+  }
+
+  #top-opt1 .font-wt-serif {
+    font-family: var(--font-wt-serif);
+  }
+
+  /* Strict Option 3 typography: refined editorial serif display paired with crisp sans UI */
+  #top-opt3 {
+    font-family: var(--font-pf-sans);
+  }
+
+  #top-opt3 .font-pf-serif {
+    font-family: var(--font-pf-serif);
+  }
+
+  #top-opt3 .font-pf-price {
+    font-family: var(--font-pf-price);
   }
 
   /* Strict Option 4 typography: exact Jashanmal clean humanist-geometric sans on all headings & copy */
@@ -285,6 +316,27 @@
   transform: scaleX(0.45);
 }
 
+/* Smooth seamless infinite horizontal auto-scroll marquee (compositor-only) */
+@keyframes gaia-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gaia-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gaia-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.gaia-marquee-wrap:hover .gaia-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Respect accessibility preferences */
 @media (prefers-reduced-motion: reduce) {
   .animate-gaia-fade,
@@ -297,6 +349,11 @@
   .animate-gaia-panel,
   .animate-gaia-carousel {
     animation: none !important;
+  }
+
+  .gaia-marquee-track {
+    animation: none !important;
+    transform: none !important;
   }
 
   .gaia-btn:hover,
