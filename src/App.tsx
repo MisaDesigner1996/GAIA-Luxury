@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { Download, MessageCircle } from 'lucide-react';
 import { CONTACT_INFO, CurrencyCode, Product } from './data/gaiaData';
 import { ProductModal } from './components/ProductModal';
 import { BagDrawer, BagItem } from './components/BagDrawer';
@@ -10,6 +10,7 @@ import { OptionThreePaulFredrick } from './components/OptionThreePaulFredrick';
 import { OptionFourJashanmal } from './components/OptionFourJashanmal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ImageMotionPolish } from './components/ImageMotionPolish';
+import { ExportJpgModal } from './components/ExportJpgModal';
 
 export default function App() {
   const [activeOption, setActiveOption] = useState<'option1' | 'option2' | 'option3' | 'option4'>('option1');
@@ -20,6 +21,7 @@ export default function App() {
   const [bagItems, setBagItems] = useState<BagItem[]>([]);
   const [bagOpen, setBagOpen] = useState(false);
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
 
   const handleAddToBag = (product: Product, quantity: number) => {
     setBagItems((prev) => {
@@ -148,6 +150,16 @@ export default function App() {
             <span className="hidden sm:inline">{label}</span>
           </button>
         ))}
+        <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-[#ded8ce]" />
+        <button
+          type="button"
+          onClick={() => setExportModalOpen(true)}
+          aria-label="Download homepage JPG exports"
+          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1.5 text-[10px] font-medium tracking-[0.05em] text-[#5e574b] uppercase transition-colors hover:bg-[#f2efe9] hover:text-[#1e1b16] sm:gap-1.5 sm:px-2.5 sm:text-[11px] sm:tracking-[0.06em]"
+        >
+          <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={1.8} />
+          JPG
+        </button>
       </div>
 
       {/* Shared Interactive Modals & Drawers */}
@@ -166,6 +178,7 @@ export default function App() {
         onRemove={handleRemoveItem}
       />
       <InfoModal type={infoModal} onClose={() => setInfoModal(null)} />
+      <ExportJpgModal isOpen={exportModalOpen} onClose={() => setExportModalOpen(false)} />
     </>
   );
 }

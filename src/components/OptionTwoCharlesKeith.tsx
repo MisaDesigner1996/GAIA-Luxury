@@ -210,8 +210,8 @@ export function OptionTwoCharlesKeith({
     >
       {/* 1. Slim Dismissible Top Bar (Exact C&K Top Strip) */}
       {bannerVisible && (
-        <div className="relative flex items-center justify-center border-b border-[#ece8e1] bg-white px-8 py-1.5 text-center text-[11px] text-[#1c1914]">
-          <p>
+        <div className="relative flex items-center justify-center border-b border-[#ece8e1] bg-white px-10 py-2 text-center text-[11px] text-[#1c1914] sm:py-1.5">
+          <p className="leading-snug">
             <span className="font-semibold">Bahrain &amp; GCC</span> Complimentary Concierge
             Styling on All Orders
           </p>
@@ -219,16 +219,16 @@ export function OptionTwoCharlesKeith({
             type="button"
             onClick={() => setBannerVisible(false)}
             aria-label="Dismiss announcement"
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#5e574b] hover:text-[#1c1914]"
+            className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[#5e574b] hover:text-[#1c1914] sm:right-2.5 sm:h-8 sm:w-8"
           >
-            <X className="h-3 w-3" strokeWidth={1.6} />
+            <X className="h-3.5 w-3.5" strokeWidth={1.6} />
           </button>
         </div>
       )}
 
       {/* 2. Ultra-Clean Single-Row Centered-Logo Header (Exact C&K Architecture) */}
       <header className="sticky top-0 z-40 border-b border-[#e8e5df] bg-white">
-        <div className="mx-auto grid h-[58px] max-w-[1440px] grid-cols-3 items-center px-4 md:px-7">
+        <div className="mx-auto grid h-[58px] max-w-[1440px] grid-cols-3 items-center px-3 sm:px-4 md:px-7">
           {/* Left Zone */}
           <div className="flex items-center gap-2 text-[11.5px] font-medium tracking-[0.06em] sm:gap-4 md:gap-6">
             <button
@@ -1021,7 +1021,7 @@ export function OptionTwoCharlesKeith({
                 .
               </p>
 
-              <div className="mt-4 flex items-center gap-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href="https://www.gaialuxury.com/"
                   target="_blank"
@@ -1053,8 +1053,8 @@ export function OptionTwoCharlesKeith({
           </Reveal>
 
           {/* Footer Bottom Meta Row */}
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#ece8e1] pt-5 md:flex-row md:items-center">
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#5e574b]">
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#ece8e1] pt-5 text-center md:flex-row md:items-center md:text-left">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#5e574b] md:justify-start">
               <span>
                 <strong className="font-semibold text-[#1c1914]">LOCATION:</strong>{' '}
                 <button

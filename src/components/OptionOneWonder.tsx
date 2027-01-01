@@ -1061,7 +1061,7 @@ export function OptionOneWonder({
                 onClick={() => onSelectProduct(activeInspiration.product)}
                 className="group flex flex-col items-center focus:outline-none"
               >
-                <div className="flex h-[280px] w-[260px] items-center justify-center bg-[#faf9f6] sm:h-[340px] sm:w-[320px]">
+                <div className="flex h-[260px] w-full max-w-[280px] items-center justify-center bg-[#faf9f6] sm:h-[340px] sm:max-w-[320px]">
                   <img
                     src={activeInspiration.product.image}
                     alt={activeInspiration.product.name}
@@ -1208,7 +1208,7 @@ export function OptionOneWonder({
                 type="button"
                 onClick={() => scrollProducts('prev')}
                 aria-label="Scroll products left"
-                className="flex h-8 w-8 items-center justify-center text-[#5e574b] hover:text-[#1e1b16]"
+                className="flex h-10 w-10 items-center justify-center text-[#5e574b] hover:text-[#1e1b16] sm:h-9 sm:w-9"
               >
                 <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
               </button>
@@ -1216,7 +1216,7 @@ export function OptionOneWonder({
                 type="button"
                 onClick={() => scrollProducts('next')}
                 aria-label="Scroll products right"
-                className="flex h-8 w-8 items-center justify-center text-[#5e574b] hover:text-[#1e1b16]"
+                className="flex h-10 w-10 items-center justify-center text-[#5e574b] hover:text-[#1e1b16] sm:h-9 sm:w-9"
               >
                 <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
               </button>
@@ -1280,7 +1280,7 @@ export function OptionOneWonder({
                 onClick={() => onSelectProduct(activeReverse.product)}
                 className="group flex flex-col items-center focus:outline-none"
               >
-                <div className="flex h-[280px] w-[260px] items-center justify-center bg-[#faf9f6] sm:h-[340px] sm:w-[320px]">
+                <div className="flex h-[260px] w-full max-w-[280px] items-center justify-center bg-[#faf9f6] sm:h-[340px] sm:max-w-[320px]">
                   <img
                     src={activeReverse.product.image}
                     alt={activeReverse.product.name}
@@ -1427,13 +1427,13 @@ export function OptionOneWonder({
           </button>
 
           {/* Bottom-Right Floating Shoppable Cards (Exact VELOUR Signature) */}
-          <div className="no-scrollbar absolute bottom-4 left-4 right-4 flex gap-3 overflow-x-auto sm:bottom-6 sm:left-auto sm:right-6">
+          <div className="no-scrollbar gaia-snap-pad absolute bottom-4 left-4 right-4 flex snap-x snap-mandatory gap-3 overflow-x-auto sm:bottom-6 sm:left-auto sm:right-6">
             {[oroProduct, edenProduct].map((prod) => (
               <button
                 key={prod.id}
                 type="button"
                 onClick={() => onSelectProduct(prod)}
-                className="flex min-w-[205px] shrink-0 items-center gap-3 bg-white/95 p-2 text-left shadow-lg backdrop-blur-sm transition-colors hover:bg-white"
+                className="flex min-w-[205px] max-w-[calc(100vw-48px)] shrink-0 snap-start items-center gap-3 bg-white/95 p-2 text-left shadow-lg backdrop-blur-sm transition-colors hover:bg-white sm:max-w-none"
               >
                 <img
                   src={prod.image}
@@ -1529,12 +1529,12 @@ export function OptionOneWonder({
                               type="button"
                               onClick={() => setSocialPaused((p) => !p)}
                               aria-label={socialPaused ? 'Play highlight' : 'Pause highlight'}
-                              className="absolute left-2.5 top-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-[2px] bg-black/45 text-white backdrop-blur-[2px] transition-colors hover:bg-black/70 sm:left-3 sm:top-3"
+                              className="absolute left-2.5 top-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-[2px] bg-black/45 text-white backdrop-blur-[2px] transition-colors hover:bg-black/70 sm:left-3 sm:top-3 sm:h-8 sm:w-8"
                             >
                               {socialPaused ? (
-                                <Play className="ml-0.5 h-3 w-3 fill-current" />
+                                <Play className="ml-0.5 h-3.5 w-3.5 fill-current sm:h-3 sm:w-3" />
                               ) : (
-                                <Pause className="h-3 w-3 fill-current" />
+                                <Pause className="h-3.5 w-3.5 fill-current sm:h-3 sm:w-3" />
                               )}
                             </button>
 
@@ -1543,12 +1543,12 @@ export function OptionOneWonder({
                               type="button"
                               onClick={() => setSocialMuted((m) => !m)}
                               aria-label={socialMuted ? 'Unmute highlight' : 'Mute highlight'}
-                              className="absolute bottom-2.5 right-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-[2px] bg-black/45 text-white backdrop-blur-[2px] transition-colors hover:bg-black/70 sm:bottom-3 sm:right-3"
+                              className="absolute bottom-2.5 right-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-[2px] bg-black/45 text-white backdrop-blur-[2px] transition-colors hover:bg-black/70 sm:bottom-3 sm:right-3 sm:h-8 sm:w-8"
                             >
                               {socialMuted ? (
-                                <VolumeX className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                <VolumeX className="h-4 w-4 sm:h-3.5 sm:w-3.5" strokeWidth={1.75} />
                               ) : (
-                                <Volume2 className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                <Volume2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" strokeWidth={1.75} />
                               )}
                             </button>
                           </>
@@ -1932,8 +1932,8 @@ export function OptionOneWonder({
             </FooterAccordion>
           </div>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-[#f0ece4] pt-6 sm:flex-row sm:items-center">
-            <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#5e574b]">
+          <div className="mt-10 flex flex-col items-center justify-between gap-5 border-t border-[#f0ece4] pt-6 text-center sm:flex-row sm:items-center sm:text-left">
+            <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#5e574b] sm:justify-start">
               <button
                 type="button"
                 onClick={onLanguageToggle}
@@ -1970,7 +1970,7 @@ export function OptionOneWonder({
           aria-hidden="true"
           className="gaia-bottom-bar-safe overflow-hidden px-2 pt-2 sm:pt-4"
         >
-          <p className="font-wt-serif select-none whitespace-nowrap text-center text-[25vw] font-normal uppercase leading-[0.76] tracking-[0.14em] text-[#141311] sm:text-[21vw] lg:text-[18.5vw]">
+          <p className="font-wt-serif select-none whitespace-nowrap pl-[0.14em] text-center text-[25vw] font-normal uppercase leading-[0.76] tracking-[0.14em] text-[#141311] sm:text-[21vw] lg:text-[18.5vw]">
             GAIA
           </p>
         </div>

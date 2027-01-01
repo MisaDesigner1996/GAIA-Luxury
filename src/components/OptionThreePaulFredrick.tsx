@@ -982,7 +982,7 @@ export function OptionThreePaulFredrick({
 
           {/* 7-Item Horizontal Icon Bar */}
           <div className="w-full border-y border-[#e5e0d7] bg-[#f4f2ee]">
-            <div className="no-scrollbar mx-auto flex max-w-[1440px] items-stretch justify-between gap-4 overflow-x-auto px-4 py-7 sm:grid sm:grid-cols-4 sm:gap-y-6 sm:px-6 md:grid-cols-7 lg:px-10">
+            <div className="no-scrollbar gaia-snap-pad mx-auto flex max-w-[1440px] snap-x snap-mandatory items-stretch justify-between gap-4 overflow-x-auto px-4 py-7 sm:grid sm:grid-cols-4 sm:gap-y-6 sm:px-6 md:grid-cols-7 lg:px-10">
               {[
                 { icon: Gem, label: 'Architectural Design' },
                 { icon: Package, label: 'Signature Packaging' },
@@ -996,7 +996,7 @@ export function OptionThreePaulFredrick({
                 return (
                   <div
                     key={benefit.label}
-                    className="flex min-w-[108px] shrink-0 flex-col items-center justify-start gap-2.5 text-center sm:min-w-0"
+                    className="flex min-w-[108px] shrink-0 snap-start flex-col items-center justify-start gap-2.5 text-center sm:min-w-0"
                   >
                     <Icon className="h-5 w-5 text-[#5e574b]" strokeWidth={1.35} />
                     <span className="max-w-[120px] text-[11px] font-medium leading-snug text-[#3a342b]">
@@ -1209,8 +1209,8 @@ export function OptionThreePaulFredrick({
           </div>
 
           {/* Legal + Payment + App Badges Row */}
-          <div className="mt-10 flex flex-col gap-6 border-t border-white/12 pt-7 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-[#bab4aa]">
+          <div className="mt-10 flex flex-col items-center gap-6 border-t border-white/12 pt-7 text-center md:flex-row md:items-center md:justify-between md:text-left">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-[#bab4aa] md:justify-start">
               <button
                 type="button"
                 onClick={() => onOpenInfo('privacy')}
@@ -1235,7 +1235,7 @@ export function OptionThreePaulFredrick({
               <span className="text-[#8e887e]">© 2026 Gaia Luxury. All Rights Reserved.</span>
             </div>
 
-            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center md:justify-end">
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center md:justify-end">
               <PaymentLogos align="end" />
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#bab4aa]">Powered By</span>
@@ -1254,7 +1254,7 @@ export function OptionThreePaulFredrick({
           aria-hidden="true"
           className="gaia-bottom-bar-safe overflow-hidden border-t border-white/8 pt-2 sm:pt-3"
         >
-          <p className="font-pf-serif select-none whitespace-nowrap text-center text-[21vw] font-light leading-[0.76] tracking-[0.04em] text-white sm:text-[17vw] lg:text-[15.2vw]">
+          <p className="font-pf-serif select-none whitespace-nowrap text-center text-[17.5vw] font-light leading-[0.82] tracking-[0.04em] text-white sm:text-[16.5vw] sm:leading-[0.78] lg:text-[15.2vw] lg:leading-[0.76]">
             Gaia Luxury
           </p>
         </div>
