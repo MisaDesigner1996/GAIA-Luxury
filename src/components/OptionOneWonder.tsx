@@ -42,6 +42,7 @@ interface OptionOneWonderProps {
   onOpenBag: () => void;
   onOpenInfo: (type: InfoModalType) => void;
   onSelectProduct: (product: Product) => void;
+  staticCapture?: boolean;
 }
 
 const OPT1_HD_FILES = new Set([
@@ -346,6 +347,7 @@ export function OptionOneWonder({
   onOpenBag,
   onOpenInfo,
   onSelectProduct,
+  staticCapture = false,
 }: OptionOneWonderProps) {
   const hdProducts = useMemo(
     () => PRODUCTS.map((p) => ({ ...p, image: toHd(p.image) })),
@@ -484,6 +486,7 @@ export function OptionOneWonder({
   }, [hdProducts, trimmedQuery]);
 
   useLayoutEffect(() => {
+    if (staticCapture) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let rafId = 0;
 
@@ -572,7 +575,7 @@ export function OptionOneWonder({
       window.removeEventListener('resize', scheduleUpdate);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [staticCapture]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -660,8 +663,8 @@ export function OptionOneWonder({
       {/* 2. Overlay Transparent Header -> Smoothly Fades to Crisp Solid White on Scroll */}
       <header
         ref={searchWrapRef}
-        className={`fixed left-0 right-0 z-40 border-b ${
-          scrolled
+        className={`${staticCapture ? 'absolute' : 'fixed'} left-0 right-0 z-40 border-b ${
+          scrolled && !staticCapture
             ? 'top-0 border-[#e5e0d7] bg-white text-[#1e1b16]'
             : 'top-[29px] border-transparent bg-gradient-to-b from-black/38 via-black/15 to-transparent text-white'
         }`}
@@ -859,18 +862,20 @@ export function OptionOneWonder({
       </header>
 
       {/* Scroll-Morphing Hero-to-Header GAIA Wordmark */}
-      <a
-        ref={morphWordmarkRef}
-        href="#top-opt1"
-        aria-label="GAIA Luxury Home"
-        className="font-wt-serif pointer-events-none fixed left-1/2 top-0 z-[45] origin-center select-none whitespace-nowrap pl-[0.14em] text-[21vw] font-normal uppercase leading-[0.82] tracking-[0.14em] text-white/95 will-change-transform sm:text-[16vw] lg:text-[13.8vw]"
-        style={{
-          transform: 'translate3d(-50%, 105px, 0) scale(1)',
-          textShadow: '0 2px 20px rgba(0, 0, 0, 0.2)',
-        }}
-      >
-        GAIA
-      </a>
+      {!staticCapture && (
+        <a
+          ref={morphWordmarkRef}
+          href="#top-opt1"
+          aria-label="GAIA Luxury Home"
+          className="font-wt-serif pointer-events-none fixed left-1/2 top-0 z-[45] origin-center select-none whitespace-nowrap pl-[0.14em] text-[21vw] font-normal uppercase leading-[0.82] tracking-[0.14em] text-white/95 will-change-transform sm:text-[16vw] lg:text-[13.8vw]"
+          style={{
+            transform: 'translate3d(-50%, 105px, 0) scale(1)',
+            textShadow: '0 2px 20px rgba(0, 0, 0, 0.2)',
+          }}
+        >
+          GAIA
+        </a>
+      )}
 
       <main>
         {/* 3. Full-Bleed Atmospheric Coastal Hero with Giant Centered Display Wordmark */}
@@ -886,12 +891,15 @@ export function OptionOneWonder({
             aria-hidden="true"
           />
 
-          {/* Invisible Anchor Preserving Exact Initial GAIA Wordmark Position & Size */}
+          {/* Anchor Preserving Exact Initial GAIA Wordmark Position & Size */}
           <div className="pointer-events-none absolute inset-x-0 top-[76px] flex justify-center px-4 sm:top-[84px] lg:top-[88px]">
             <p
               ref={heroAnchorRef}
-              aria-hidden="true"
-              className="font-wt-serif invisible select-none whitespace-nowrap pl-[0.14em] text-[21vw] font-normal uppercase leading-[0.82] tracking-[0.14em] sm:text-[16vw] lg:text-[13.8vw]"
+              aria-hidden={!staticCapture ? 'true' : undefined}
+              className={`font-wt-serif select-none whitespace-nowrap pl-[0.14em] text-[21vw] font-normal uppercase leading-[0.82] tracking-[0.14em] sm:text-[16vw] lg:text-[13.8vw] ${
+                staticCapture ? 'visible text-white/95' : 'invisible'
+              }`}
+              style={staticCapture ? { textShadow: '0 2px 20px rgba(0, 0, 0, 0.2)' } : undefined}
             >
               GAIA
             </p>

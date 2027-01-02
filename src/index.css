@@ -404,3 +404,102 @@
   scroll-padding-right: 1rem;
 }
 
+/* Isolated preview iframe mode (desktop 1440×900 & mobile 390×844) */
+html.gaia-preview-mode,
+html.gaia-preview-mode body {
+  overflow: hidden !important;
+  scroll-behavior: auto !important;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html.gaia-preview-mode::-webkit-scrollbar,
+html.gaia-preview-mode body::-webkit-scrollbar {
+  display: none;
+}
+
+html.gaia-preview-mode .gaia-reveal,
+html.gaia-preview-mode .gaia-img-smooth,
+html.gaia-preview-mode .animate-gaia-option,
+html.gaia-preview-mode .animate-gaia-rise,
+html.gaia-preview-mode .animate-gaia-fade,
+html.gaia-preview-mode .animate-gaia-hero-img,
+html.gaia-preview-mode .animate-gaia-carousel {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html.gaia-preview-mode .gaia-marquee-track {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Full-height off-screen capture stage mode (used by html-to-image + jsPDF) */
+.gaia-capture-mode {
+  width: 1440px !important;
+  max-width: 1440px !important;
+  overflow: visible !important;
+  background-color: #ffffff;
+  position: relative;
+}
+
+.gaia-capture-mode,
+.gaia-capture-mode * {
+  scroll-behavior: auto !important;
+}
+
+.gaia-capture-mode .gaia-reveal,
+.gaia-capture-mode .gaia-img-smooth,
+.gaia-capture-mode .animate-gaia-option,
+.gaia-capture-mode .animate-gaia-rise,
+.gaia-capture-mode .animate-gaia-fade,
+.gaia-capture-mode .animate-gaia-hero-img,
+.gaia-capture-mode .animate-gaia-carousel {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.gaia-capture-mode .gaia-marquee-track {
+  animation: none !important;
+  transform: none !important;
+}
+
+.gaia-capture-mode header.sticky {
+  position: relative !important;
+  top: 0 !important;
+}
+
+.gaia-capture-mode section > div.sticky {
+  position: relative !important;
+  top: auto !important;
+  min-height: auto !important;
+  padding-top: 84px !important;
+  padding-bottom: 32px !important;
+}
+
+.gaia-capture-mode section > div.sticky + div {
+  margin-top: 24px !important;
+  gap: 64px !important;
+  padding-bottom: 84px !important;
+}
+
+.gaia-capture-mode img {
+  opacity: 1 !important;
+}
+
+/* Presentation cover subtle elevation helpers */
+.gaia-laptop-shadow {
+  box-shadow:
+    0 24px 48px -20px rgba(30, 27, 22, 0.28),
+    0 10px 22px -12px rgba(30, 27, 22, 0.16);
+}
+
+.gaia-phone-shadow {
+  box-shadow:
+    0 20px 38px -12px rgba(20, 18, 14, 0.42),
+    0 6px 14px -6px rgba(20, 18, 14, 0.25);
+}

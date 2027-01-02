@@ -1,6 +1,11 @@
-import { useState } from 'react';
-import { Download, MessageCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { LayoutGrid, MessageCircle } from 'lucide-react';
 import { CONTACT_INFO, CurrencyCode, Product } from './data/gaiaData';
+import {
+  HOMEPAGE_OPTIONS,
+  HomepageOptionId,
+  isHomepageOptionId,
+} from './data/homepageOptions';
 import { ProductModal } from './components/ProductModal';
 import { BagDrawer, BagItem } from './components/BagDrawer';
 import { InfoModal, InfoModalType } from './components/InfoModal';
@@ -10,10 +15,25 @@ import { OptionThreePaulFredrick } from './components/OptionThreePaulFredrick';
 import { OptionFourJashanmal } from './components/OptionFourJashanmal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ImageMotionPolish } from './components/ImageMotionPolish';
-import { ExportJpgModal } from './components/ExportJpgModal';
+import { PresentationCover } from './components/PresentationCover';
+
+type PreviewMode = 'desktop' | 'mobile' | 'capture' | null;
+
+function readUrlState(): { view: HomepageOptionId | null; preview: PreviewMode } {
+  if (typeof window === 'undefined') return { view: null, preview: null };
+  const params = new URLSearchParams(window.location.search);
+  const rawView = params.get('view');
+  const rawPreview = params.get('preview');
+  const view = isHomepageOptionId(rawView) ? rawView : null;
+  const preview: PreviewMode =
+    rawPreview === 'desktop' || rawPreview === 'mobile' || rawPreview === 'capture'
+      ? rawPreview
+      : null;
+  return { view, preview };
+}
 
 export default function App() {
-  const [activeOption, setActiveOption] = useState<'option1' | 'option2' | 'option3' | 'option4'>('option1');
+  const [urlState, setUrlState] = useState(readUrlState);
   const [currency, setCurrency] = useState<CurrencyCode>('BHD');
   const [language, setLanguage] = useState<'en' | 'ar'>('en');
 
@@ -21,7 +41,50 @@ export default function App() {
   const [bagItems, setBagItems] = useState<BagItem[]>([]);
   const [bagOpen, setBagOpen] = useState(false);
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
-  const [exportModalOpen, setExportModalOpen] = useState(false);
+
+  const activeOption = urlState.view;
+  const previewMode = urlState.preview;
+  const isIframePreview = previewMode === 'desktop' || previewMode === 'mobile';
+  const isCaptureMode = previewMode === 'capture';
+
+  useEffect(() => {
+    const html = document.documentElement;
+    if (isIframePreview) {
+      html.classList.add('gaia-preview-mode');
+    } else {
+      html.classList.remove('gaia-preview-mode');
+    }
+    return () => {
+      html.classList.remove('gaia-preview-mode');
+    };
+  }, [isIframePreview]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setUrlState(readUrlState());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateToView = (nextView: HomepageOptionId | null) => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('preview');
+    if (nextView) {
+      url.searchParams.set('view', nextView);
+    } else {
+      url.searchParams.delete('view');
+    }
+    const nextSearch = url.searchParams.toString();
+    const nextUrl = `${url.pathname}${nextSearch ? `?${nextSearch}` : ''}${url.hash}`;
+    window.history.pushState({}, '', nextUrl);
+    setUrlState({ view: nextView, preview: null });
+    setSelectedProduct(null);
+    setBagOpen(false);
+    setInfoModal(null);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
   const handleAddToBag = (product: Product, quantity: number) => {
     setBagItems((prev) => {
@@ -50,63 +113,57 @@ export default function App() {
 
   const bagCount = bagItems.reduce((sum, i) => sum + i.quantity, 0);
 
+  const renderOption = (optionId: HomepageOptionId, staticMode: boolean) => {
+    const sharedProps = {
+      currency,
+      onCurrencyChange: setCurrency,
+      language,
+      onLanguageToggle: () => setLanguage((l) => (l === 'en' ? 'ar' : 'en')),
+      bagCount,
+      onOpenBag: () => setBagOpen(true),
+      onOpenInfo: setInfoModal,
+      onSelectProduct: setSelectedProduct,
+    };
+
+    if (optionId === 'option4') {
+      return <OptionFourJashanmal {...sharedProps} pauseAutoPlay={staticMode} />;
+    }
+    if (optionId === 'option3') {
+      return <OptionThreePaulFredrick {...sharedProps} pauseAutoPlay={staticMode} />;
+    }
+    if (optionId === 'option1') {
+      return <OptionOneWonder {...sharedProps} staticCapture={staticMode} />;
+    }
+    return <OptionTwoCharlesKeith {...sharedProps} />;
+  };
+
+  // Isolated Capture Mode (Full-Height 1440px Off-Screen Stage)
+  if (isCaptureMode && activeOption) {
+    return (
+      <div id="gaia-capture-root" className="gaia-capture-mode">
+        {renderOption(activeOption, true)}
+      </div>
+    );
+  }
+
+  // Isolated Device Preview Iframe Mode (True 1440×900 Desktop or 390×844 Mobile)
+  if (isIframePreview && activeOption) {
+    return <div className="bg-white">{renderOption(activeOption, true)}</div>;
+  }
+
+  // Minimal Headerless Presentation Cover Page (Default Entry View)
+  if (!activeOption) {
+    return <PresentationCover onOpenOption={(id) => navigateToView(id)} />;
+  }
+
+  // Live Interactive Option View
   return (
     <>
       <ScrollProgressBar />
       <ImageMotionPolish activeOption={activeOption} />
-      {activeOption === 'option4' ? (
-        <div key="opt4" className="animate-gaia-option">
-          <OptionFourJashanmal
-            currency={currency}
-            onCurrencyChange={setCurrency}
-            language={language}
-            onLanguageToggle={() => setLanguage((l) => (l === 'en' ? 'ar' : 'en'))}
-            bagCount={bagCount}
-            onOpenBag={() => setBagOpen(true)}
-            onOpenInfo={setInfoModal}
-            onSelectProduct={setSelectedProduct}
-          />
-        </div>
-      ) : activeOption === 'option3' ? (
-        <div key="opt3" className="animate-gaia-option">
-          <OptionThreePaulFredrick
-            currency={currency}
-            onCurrencyChange={setCurrency}
-            language={language}
-            onLanguageToggle={() => setLanguage((l) => (l === 'en' ? 'ar' : 'en'))}
-            bagCount={bagCount}
-            onOpenBag={() => setBagOpen(true)}
-            onOpenInfo={setInfoModal}
-            onSelectProduct={setSelectedProduct}
-          />
-        </div>
-      ) : activeOption === 'option1' ? (
-        <div key="opt1" className="animate-gaia-option">
-          <OptionOneWonder
-            currency={currency}
-            onCurrencyChange={setCurrency}
-            language={language}
-            onLanguageToggle={() => setLanguage((l) => (l === 'en' ? 'ar' : 'en'))}
-            bagCount={bagCount}
-            onOpenBag={() => setBagOpen(true)}
-            onOpenInfo={setInfoModal}
-            onSelectProduct={setSelectedProduct}
-          />
-        </div>
-      ) : (
-        <div key="opt2" className="animate-gaia-option">
-          <OptionTwoCharlesKeith
-            currency={currency}
-            onCurrencyChange={setCurrency}
-            language={language}
-            onLanguageToggle={() => setLanguage((l) => (l === 'en' ? 'ar' : 'en'))}
-            bagCount={bagCount}
-            onOpenBag={() => setBagOpen(true)}
-            onOpenInfo={setInfoModal}
-            onSelectProduct={setSelectedProduct}
-          />
-        </div>
-      )}
+      <div key={activeOption} className="animate-gaia-option">
+        {renderOption(activeOption, false)}
+      </div>
 
       {/* Floating WhatsApp Button (Matches Original GAIA Luxury Website) */}
       <a
@@ -119,47 +176,39 @@ export default function App() {
         <MessageCircle className="h-5 w-5" strokeWidth={1.9} />
       </a>
 
-      {/* Discreet Design Option Switcher (Compact & scrollable on narrow mobile screens) */}
+      {/* Discreet Design Option Switcher with All Options Return Button */}
       <div
         role="group"
         aria-label="Switch homepage design option"
         className="no-scrollbar gaia-float-bottom fixed left-3.5 z-40 inline-flex max-w-[calc(100vw-76px)] items-center overflow-x-auto border border-[#d6d1c7] bg-white/95 p-1 shadow-md backdrop-blur-sm sm:left-4 sm:max-w-none"
       >
-        {(
-          [
-            ['option1', 'Option 1', 'Opt 1'],
-            ['option2', 'Option 2', 'Opt 2'],
-            ['option3', 'Option 3', 'Opt 3'],
-            ['option4', 'Option 4', 'Opt 4'],
-          ] as const
-        ).map(([opt, label, shortLabel]) => (
+        <button
+          type="button"
+          onClick={() => navigateToView(null)}
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 text-[10px] font-medium tracking-[0.05em] text-[#231f18] uppercase transition-colors hover:bg-[#f2efe9] sm:px-3 sm:text-[11px] sm:tracking-[0.06em]"
+        >
+          <LayoutGrid className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={1.8} />
+          <span className="sm:hidden">All</span>
+          <span className="hidden sm:inline">All Options</span>
+        </button>
+
+        <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-[#ded8ce]" />
+
+        {HOMEPAGE_OPTIONS.map((opt) => (
           <button
-            key={opt}
+            key={opt.id}
             type="button"
-            onClick={() => {
-              setActiveOption(opt);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => navigateToView(opt.id)}
             className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 text-[10px] font-medium tracking-[0.05em] uppercase transition-all duration-200 sm:px-3 sm:text-[11px] sm:tracking-[0.06em] ${
-              activeOption === opt
+              activeOption === opt.id
                 ? 'bg-[#231f18] text-white'
                 : 'text-[#5e574b] hover:text-[#1e1b16]'
             }`}
           >
-            <span className="sm:hidden">{shortLabel}</span>
-            <span className="hidden sm:inline">{label}</span>
+            <span className="sm:hidden">{opt.shortLabel}</span>
+            <span className="hidden sm:inline">{opt.label}</span>
           </button>
         ))}
-        <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-[#ded8ce]" />
-        <button
-          type="button"
-          onClick={() => setExportModalOpen(true)}
-          aria-label="Download homepage JPG exports"
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1.5 text-[10px] font-medium tracking-[0.05em] text-[#5e574b] uppercase transition-colors hover:bg-[#f2efe9] hover:text-[#1e1b16] sm:gap-1.5 sm:px-2.5 sm:text-[11px] sm:tracking-[0.06em]"
-        >
-          <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={1.8} />
-          JPG
-        </button>
       </div>
 
       {/* Shared Interactive Modals & Drawers */}
@@ -178,7 +227,6 @@ export default function App() {
         onRemove={handleRemoveItem}
       />
       <InfoModal type={infoModal} onClose={() => setInfoModal(null)} />
-      <ExportJpgModal isOpen={exportModalOpen} onClose={() => setExportModalOpen(false)} />
     </>
   );
 }

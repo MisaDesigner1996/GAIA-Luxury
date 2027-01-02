@@ -33,6 +33,7 @@ interface OptionFourJashanmalProps {
   onOpenBag: () => void;
   onOpenInfo: (type: InfoModalType) => void;
   onSelectProduct: (product: Product) => void;
+  pauseAutoPlay?: boolean;
 }
 
 const OPTION_FOUR_HD_FILES = new Set([
@@ -405,15 +406,17 @@ export function OptionFourJashanmal({
   onOpenBag,
   onOpenInfo,
   onSelectProduct,
+  pauseAutoPlay = false,
 }: OptionFourJashanmalProps) {
   const [heroSlide, setHeroSlide] = useState(0);
   const heroTouchStartX = useRef<number | null>(null);
   useEffect(() => {
+    if (pauseAutoPlay) return;
     const timer = window.setInterval(() => {
       setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [pauseAutoPlay]);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);

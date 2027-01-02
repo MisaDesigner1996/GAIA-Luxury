@@ -45,6 +45,7 @@ interface OptionThreePaulFredrickProps {
   onOpenBag: () => void;
   onOpenInfo: (type: InfoModalType) => void;
   onSelectProduct: (product: Product) => void;
+  pauseAutoPlay?: boolean;
 }
 
 const OPT3_HD_FILES = new Set([
@@ -216,6 +217,7 @@ export function OptionThreePaulFredrick({
   onOpenBag,
   onOpenInfo,
   onSelectProduct,
+  pauseAutoPlay = false,
 }: OptionThreePaulFredrickProps) {
   const hdProducts = useMemo(
     () => PRODUCTS.map((p) => ({ ...p, image: toHd(p.image) })),
@@ -269,12 +271,12 @@ export function OptionThreePaulFredrick({
 
   // Subtle rotating announcement bar matching PF top bar cadence
   useEffect(() => {
-    if (tickerPaused) return;
+    if (tickerPaused || pauseAutoPlay) return;
     const id = window.setInterval(() => {
       setTickerIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
     }, 4800);
     return () => window.clearInterval(id);
-  }, [tickerPaused]);
+  }, [tickerPaused, pauseAutoPlay]);
 
   // Body scroll lock for overlays
   useEffect(() => {
